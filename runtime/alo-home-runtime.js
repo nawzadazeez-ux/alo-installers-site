@@ -155,7 +155,9 @@ if(menuToggle&&mainNav){
   // Safety watchdog: the intro must never block the site if another asset hangs.
   setTimeout(hideIntro,5000);
   const finishSetup=()=>{
-    applyLanguage(localStorage.getItem('aloLanguage')||'en');
+    const requestedLanguage=new URLSearchParams(window.location.search).get('lang');
+    const startingLanguage=['en','ku','ar'].includes(requestedLanguage)?requestedLanguage:(localStorage.getItem('aloLanguage')||'en');
+    applyLanguage(startingLanguage);
     document.querySelectorAll('img:not(.intro-logo)').forEach(img=>{img.loading='lazy';img.decoding='async'});
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finishSetup,{once:true});
